@@ -64,7 +64,7 @@ weather_saver/
 ## Download
 
 A ready-to-run build is available on the [Releases](https://github.com/dirkclemens/weather_saver/releases/latest) page
-as `WeatherSaver.dmg` (ad-hoc signed, Apple Silicon only). Open the DMG and copy `WeatherSaver.saver` to
+as `WeatherSaver.dmg` (ad-hoc signed, universal: Apple Silicon and Intel). Open the DMG and copy `WeatherSaver.saver` to
 `~/Library/Screen Savers/`. Since it isn't notarized by Apple, macOS blocks it at first. Remove the quarantine flag
 after copying:
 
