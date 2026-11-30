@@ -219,6 +219,7 @@
 				S36 /* Sources */,
 				FR21 /* Frameworks */,
 				R37 /* Resources */,
+				112F16BDD773015A297954C4 /* Build counter */,
 			);
 			buildRules = (
 			);
@@ -294,6 +295,30 @@
 			);
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		112F16BDD773015A297954C4 /* Build counter */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "Build counter";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Build counter: +1 on every build. The count lives in .buildcounter (ignored by Git) and is\n# written into the built Info.plist as ADBuildCounter; AboutKit shows it as \"\u00b7 Build N\".\ncounter_file=\"${SRCROOT}/.buildcounter\"\nn=$(( $(cat \"$counter_file\" 2>/dev/null || echo 0) + 1 ))\necho \"$n\" > \"$counter_file\"\nplist=\"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}\"\n/usr/libexec/PlistBuddy -c \"Delete :ADBuildCounter\" \"$plist\" 2>/dev/null || true\n/usr/libexec/PlistBuddy -c \"Add :ADBuildCounter integer $n\" \"$plist\"\necho \"Build counter: $n\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		S32 /* Sources */ = {
@@ -533,6 +558,7 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 			};
 			name = Debug;
 		};
@@ -570,6 +596,7 @@
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 			};
 			name = Release;
 		};
