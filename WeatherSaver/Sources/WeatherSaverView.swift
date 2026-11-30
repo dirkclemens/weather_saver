@@ -89,6 +89,10 @@ public final class WeatherSaverView: ScreenSaverView {
         updateScene(animated: false)
         layoutCard(animated: false)
         fetchWeather()
+        // Not for the small thumbnail in System Settings; at most once a day (see UpdateChecker).
+        if !isPreview {
+            UpdateChecker.checkForUpdateIfDue()
+        }
 
         settingsCancellable = preferences.objectWillChange
             .debounce(for: .milliseconds(600), scheduler: RunLoop.main)

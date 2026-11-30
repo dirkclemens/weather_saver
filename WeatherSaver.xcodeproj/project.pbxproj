@@ -28,6 +28,8 @@
 		WSSB /* WeatherScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = WSSREF /* WeatherScene.swift */; };
 		WSKA /* WeatherCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WSKREF /* WeatherCardView.swift */; };
 		WSKB /* WeatherCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WSKREF /* WeatherCardView.swift */; };
+		UPDA /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = UPDREF /* UpdateChecker.swift */; };
+		UPDB /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = UPDREF /* UpdateChecker.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -48,6 +50,7 @@
 		WSCREF /* WeatherCondition.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WeatherCondition.swift; sourceTree = "<group>"; };
 		WSSREF /* WeatherScene.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WeatherScene.swift; sourceTree = "<group>"; };
 		WSKREF /* WeatherCardView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WeatherCardView.swift; sourceTree = "<group>"; };
+		UPDREF /* UpdateChecker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -156,6 +159,7 @@
 				WSCREF /* WeatherCondition.swift */,
 				WSSREF /* WeatherScene.swift */,
 				WSKREF /* WeatherCardView.swift */,
+				UPDREF /* UpdateChecker.swift */,
 				43FB148B307FEA7400682CF6 /* thumbnail.png */,
 				PREVIEW001REF /* preview.png */,
 			);
@@ -293,6 +297,7 @@
 				WSCA /* WeatherCondition.swift in Sources */,
 				WSSA /* WeatherScene.swift in Sources */,
 				WSKA /* WeatherCardView.swift in Sources */,
+				UPDA /* UpdateChecker.swift in Sources */,
 			);
 		};
 		S36 /* Sources */ = {
@@ -306,6 +311,7 @@
 				WSCB /* WeatherCondition.swift in Sources */,
 				WSSB /* WeatherScene.swift in Sources */,
 				WSKB /* WeatherCardView.swift in Sources */,
+				UPDB /* UpdateChecker.swift in Sources */,
 				MAIN001 /* main.swift in Sources */,
 			);
 		};
