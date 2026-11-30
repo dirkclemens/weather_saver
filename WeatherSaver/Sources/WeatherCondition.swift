@@ -75,18 +75,18 @@ enum SkyCondition: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .clear: return "Clear"
-        case .partlyCloudy: return "Partly Cloudy"
-        case .cloudy: return "Cloudy"
-        case .overcast: return "Overcast"
-        case .fog: return "Fog"
-        case .drizzle: return "Drizzle"
-        case .rain: return "Rain"
-        case .heavyRain: return "Heavy Rain"
-        case .sleet: return "Sleet"
-        case .snow: return "Snow"
-        case .heavySnow: return "Heavy Snow"
-        case .thunderstorm: return "Thunderstorm"
+        case .clear: return L("Clear")
+        case .partlyCloudy: return L("Partly Cloudy")
+        case .cloudy: return L("Cloudy")
+        case .overcast: return L("Overcast")
+        case .fog: return L("Fog")
+        case .drizzle: return L("Drizzle")
+        case .rain: return L("Rain")
+        case .heavyRain: return L("Heavy Rain")
+        case .sleet: return L("Sleet")
+        case .snow: return L("Snow")
+        case .heavySnow: return L("Heavy Snow")
+        case .thunderstorm: return L("Thunderstorm")
         }
     }
 

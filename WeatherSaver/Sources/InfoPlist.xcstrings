@@ -1,0 +1,17 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSLocationWhenInUseUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WeatherSaver braucht deinen Standort, um das Wetter vor Ort zu zeigen."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

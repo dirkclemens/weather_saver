@@ -31,6 +31,12 @@
 		UPDA /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = UPDREF /* UpdateChecker.swift */; };
 		UPDB /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = UPDREF /* UpdateChecker.swift */; };
 		7309AEE7881DE02E8BE58B61 /* AboutKit in Frameworks */ = {isa = PBXBuildFile; productRef = D5FAA5D29D84222A46D90312 /* AboutKit */; };
+		LOCA /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = LOCREF /* Localization.swift */; };
+		LOCB /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = LOCREF /* Localization.swift */; };
+		XCSA /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = XCSREF /* Localizable.xcstrings */; };
+		XCSB /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = XCSREF /* Localizable.xcstrings */; };
+		IPSA /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = IPSREF /* InfoPlist.xcstrings */; };
+		IPSB /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = IPSREF /* InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -52,6 +58,9 @@
 		WSSREF /* WeatherScene.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WeatherScene.swift; sourceTree = "<group>"; };
 		WSKREF /* WeatherCardView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WeatherCardView.swift; sourceTree = "<group>"; };
 		UPDREF /* UpdateChecker.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
+		LOCREF /* Localization.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		XCSREF /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		IPSREF /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -162,6 +171,9 @@
 				WSSREF /* WeatherScene.swift */,
 				WSKREF /* WeatherCardView.swift */,
 				UPDREF /* UpdateChecker.swift */,
+				LOCREF /* Localization.swift */,
+				XCSREF /* Localizable.xcstrings */,
+				IPSREF /* InfoPlist.xcstrings */,
 				43FB148B307FEA7400682CF6 /* thumbnail.png */,
 				PREVIEW001REF /* preview.png */,
 			);
@@ -264,6 +276,7 @@
 			knownRegions = (
 				en,
 				Base,
+				de,
 			);
 			mainGroup = G0;
 			preferredProjectObjectVersion = 110;
@@ -286,12 +299,16 @@
 			files = (
 				43FB148C307FEA7400682CF6 /* thumbnail.png in Resources */,
 				PREVIEW001 /* preview.png in Resources */,
+				XCSA /* Localizable.xcstrings in Resources */,
+				IPSA /* InfoPlist.xcstrings in Resources */,
 			);
 		};
 		R37 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 				43FB148D307FEA7400682CF6 /* thumbnail.png in Resources */,
+				XCSB /* Localizable.xcstrings in Resources */,
+				IPSB /* InfoPlist.xcstrings in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */
@@ -331,6 +348,7 @@
 				WSSA /* WeatherScene.swift in Sources */,
 				WSKA /* WeatherCardView.swift in Sources */,
 				UPDA /* UpdateChecker.swift in Sources */,
+				LOCA /* Localization.swift in Sources */,
 			);
 		};
 		S36 /* Sources */ = {
@@ -345,6 +363,7 @@
 				WSSB /* WeatherScene.swift in Sources */,
 				WSKB /* WeatherCardView.swift in Sources */,
 				UPDB /* UpdateChecker.swift in Sources */,
+				LOCB /* Localization.swift in Sources */,
 				MAIN001 /* main.swift in Sources */,
 			);
 		};

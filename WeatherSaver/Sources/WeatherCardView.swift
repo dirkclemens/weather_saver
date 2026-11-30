@@ -224,7 +224,7 @@ private final class CardCanvas: NSView {
             text(snap.condition.title, x: pad, y: y + heroH / 2 - 30 * s, size: 22 * s, weight: .medium, alpha: 0.95,
                  align: .right, maxWidth: inner)
             if let hi = snap.dayHigh, let lo = snap.dayLow {
-                text("H \(formatTemp(hi, o))   L \(formatTemp(lo, o))", x: pad, y: y + heroH / 2 + 2 * s, size: 15 * s,
+                text(L("H \(formatTemp(hi, o))   L \(formatTemp(lo, o))", comment: "Day high and low temperature"), x: pad, y: y + heroH / 2 + 2 * s, size: 15 * s,
                      weight: .regular, alpha: 0.6, align: .right, maxWidth: inner, monospaced: true)
             }
         }
@@ -235,11 +235,11 @@ private final class CardCanvas: NSView {
             if draw { hairline(y: y, x: pad, width: inner) }
             y += 20 * s
             let items: [(String, String, String)] = [
-                ("wind", "WIND", formatWind(snap, o)),
-                ("drop.fill", "PRECIP", formatPrecip(snap.precipitation, o)),
-                ("humidity.fill", "HUMIDITY", String(format: "%.0f%%", snap.humidity)),
-                ("cloud.fill", "CLOUDS", String(format: "%.0f%%", snap.cloudCover)),
-                ("gauge.with.dots.needle.33percent", "PRESSURE", formatPressure(snap.pressure, o)),
+                ("wind", L("WIND"), formatWind(snap, o)),
+                ("drop.fill", L("PRECIP", comment: "Precipitation, short card label"), formatPrecip(snap.precipitation, o)),
+                ("humidity.fill", L("HUMIDITY"), String(format: "%.0f%%", snap.humidity)),
+                ("cloud.fill", L("CLOUDS"), String(format: "%.0f%%", snap.cloudCover)),
+                ("gauge.with.dots.needle.33percent", L("PRESSURE"), formatPressure(snap.pressure, o)),
             ]
             let colW = inner / CGFloat(items.count)
             if draw {
@@ -290,9 +290,9 @@ private final class CardCanvas: NSView {
 
         // Footer
         if draw {
-            let updated = hasData ? "Updated \(Self.timeFormatter.string(from: snap.updated))" : "Loading weather…"
+            let updated = hasData ? L("Updated \(Self.timeFormatter.string(from: snap.updated))") : L("Loading weather…")
             text(updated, x: pad, y: y, size: 10.5 * s, weight: .regular, alpha: 0.36, maxWidth: inner * 0.5)
-            let source = snap.isSimulated ? "Simulated weather" : "DWD · Bright Sky"
+            let source = snap.isSimulated ? L("Simulated weather") : "DWD · Bright Sky"
             text(source, x: pad, y: y, size: 10.5 * s, weight: .regular, alpha: 0.36, align: .right, maxWidth: inner)
         }
         y += 14 * s
@@ -348,7 +348,7 @@ private final class CardCanvas: NSView {
         let speed = o.metric ? String(format: "%.0f km/h", snap.windSpeed * 3.6)
                              : String(format: "%.0f mph", snap.windSpeed * 2.23694)
         guard let dir = snap.windDirection, snap.windSpeed >= 0.5 else { return speed }
-        let names = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+        let names = [L("N", comment: "Compass: north"), L("NE", comment: "Compass: north-east"), L("E", comment: "Compass: east"), L("SE", comment: "Compass: south-east"), L("S", comment: "Compass: south"), L("SW", comment: "Compass: south-west"), L("W", comment: "Compass: west"), L("NW", comment: "Compass: north-west")]
         let idx = Int(((dir.truncatingRemainder(dividingBy: 360) + 22.5) / 45).rounded(.down)) % 8
         return "\(speed) \(names[idx])"
     }

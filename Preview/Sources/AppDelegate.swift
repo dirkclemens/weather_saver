@@ -15,11 +15,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         mainMenu.addItem(appMenuItem)
         
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "About WeatherSaver", action: #selector(showAbout(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: String(localized: "About WeatherSaver"), action: #selector(showAbout(_:)), keyEquivalent: "")
         appMenu.addItem(NSMenuItem.separator())
-        appMenu.addItem(withTitle: "Preferences...", action: #selector(showPreferences(_:)), keyEquivalent: ",")
+        appMenu.addItem(withTitle: String(localized: "Settings…"), action: #selector(showPreferences(_:)), keyEquivalent: ",")
         appMenu.addItem(NSMenuItem.separator())
-        appMenu.addItem(withTitle: "Quit WeatherSaver Preview", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: String(localized: "Quit WeatherSaver Preview"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appMenuItem.submenu = appMenu
         
         NSApp.mainMenu = mainMenu
@@ -32,7 +32,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     
     @objc func showAbout(_ sender: NSObject?) {
         AboutWindowController.shared.show(AboutConfiguration(
-            tagline: "Live weather from the Deutscher Wetterdienst over an animated sky – as a screen saver.",
+            tagline: String(localized: "Live weather from the Deutscher Wetterdienst over an animated sky – as a screen saver."),
             links: [
                 .sourceCode(URL(string: "https://github.com/dirkclemens/weather_saver")!),
                 .website(URL(string: "https://www.adcore.de/public/WeatherSaver/landing.html")!),

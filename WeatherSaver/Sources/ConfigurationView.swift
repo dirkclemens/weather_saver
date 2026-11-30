@@ -24,7 +24,7 @@ public struct ConfigurationView: View {
                 let locationManager = LocationManager()
                 let location = try await locationManager.requestLocation()
 
-                let locationName = await reverseGeocode(location: location) ?? "Current Location"
+                let locationName = await reverseGeocode(location: location) ?? L("Current Location")
 
                 await MainActor.run {
                     preferences.latitude = location.coordinate.latitude
@@ -62,7 +62,7 @@ public struct ConfigurationView: View {
         VStack(spacing: 20) {
             // Header
             HStack(spacing: 12) {
-                Text("🌤")
+                Text(L("🌤"))
                     .font(.system(size: 26, weight: .bold))
                     .foregroundColor(.blue)
 
@@ -70,7 +70,7 @@ public struct ConfigurationView: View {
                     Text("WeatherSaver")
                         .font(.headline)
                         .foregroundColor(.primary)
-                    Text("Weather screensaver with live conditions")
+                    Text(L("Weather screensaver with live conditions"))
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
@@ -82,9 +82,9 @@ public struct ConfigurationView: View {
 
             // Settings Form
             Form {
-                Section("Location") {
+                Section(L("Location")) {
                     HStack {
-                        Text("Latitude")
+                        Text(L("Latitude"))
                             .frame(alignment: .leading)
                         TextField("", value: $preferences.latitude, format: .number.precision(.fractionLength(6)))
                             .textFieldStyle(.roundedBorder)
@@ -92,7 +92,7 @@ public struct ConfigurationView: View {
                     }
 
                     HStack {
-                        Text("Longitude")
+                        Text(L("Longitude"))
                             .frame(alignment: .leading)
                         TextField("", value: $preferences.longitude, format: .number.precision(.fractionLength(6)))
                             .textFieldStyle(.roundedBorder)
@@ -100,7 +100,7 @@ public struct ConfigurationView: View {
                     }
                     
                     HStack {
-                            Text("Location Name")
+                            Text(L("Location Name"))
                                 .frame(alignment: .leading)                            
                             TextField("", text: $preferences.locationName)
                                 .textFieldStyle(.roundedBorder)
@@ -113,10 +113,10 @@ public struct ConfigurationView: View {
                                 HStack(spacing: 6) {
                                     ProgressView()
                                         .controlSize(.small)
-                                    Text("Fetching...")
+                                    Text(L("Fetching..."))
                                 }
                             } else {
-                                Text("Use Current Location")
+                                Text(L("Use Current Location"))
                             }
                         }
                         .disabled(isFetchingLocation)
@@ -127,82 +127,82 @@ public struct ConfigurationView: View {
                                 .font(.caption)
                                 .foregroundColor(.red)
                         } else if locationSuccess {
-                            Text("Location updated!")
+                            Text(L("Location updated!"))
                                 .font(.caption)
                                 .foregroundColor(.green)
                         }
                     }
                 }
                     
-                Section("Display Options") {
-                    Toggle("Show Forecast", isOn: $preferences.showForecast)
-                    Toggle("Show Details (Wind, Humidity, Pressure)", isOn: $preferences.showDetails)
-                    Toggle("Show Location Name", isOn: $preferences.showLocationName)
-                    Toggle("Use Metric Units", isOn: $preferences.useMetricUnits)
-                    Toggle("Glossy Card (Liquid Glass)", isOn: $preferences.glossyCard)
+                Section(L("Display Options")) {
+                    Toggle(L("Show Forecast"), isOn: $preferences.showForecast)
+                    Toggle(L("Show Details (Wind, Humidity, Pressure)"), isOn: $preferences.showDetails)
+                    Toggle(L("Show Location Name"), isOn: $preferences.showLocationName)
+                    Toggle(L("Use Metric Units"), isOn: $preferences.useMetricUnits)
+                    Toggle(L("Glossy Card (Liquid Glass)"), isOn: $preferences.glossyCard)
                 }
                 
-                Section("Animation") {
+                Section(L("Animation")) {
                     HStack {
-                        Text("Animation Speed:")
+                        Text(L("Animation Speed:"))
                             .frame(alignment: .leading)
                         Picker("", selection: $preferences.animationSpeed) {
-                            Text("Slow (0.5x)").tag(0.5)
-                            Text("Normal (1.0x)").tag(1.0)
-                            Text("Fast (1.5x)").tag(1.5)
-                            Text("Very Fast (2.0x)").tag(2.0)
+                            Text(L("Slow (0.5x)")).tag(0.5)
+                            Text(L("Normal (1.0x)")).tag(1.0)
+                            Text(L("Fast (1.5x)")).tag(1.5)
+                            Text(L("Very Fast (2.0x)")).tag(2.0)
                         }
                         .pickerStyle(.automatic)
                     }
                     
                     HStack {
-                        Text("Cloud Opacity:")
+                        Text(L("Cloud Opacity:"))
                             .frame(alignment: .leading)
                         Picker("", selection: $preferences.cloudOpacity) {
-                            Text("Low (0.5x)").tag(0.5)
-                            Text("Normal (1.0x)").tag(1.0)
-                            Text("High (1.5x)").tag(1.5)
-                            Text("Very High (2.0x)").tag(2.0)
+                            Text(L("Low (0.5x)")).tag(0.5)
+                            Text(L("Normal (1.0x)")).tag(1.0)
+                            Text(L("High (1.5x)")).tag(1.5)
+                            Text(L("Very High (2.0x)")).tag(2.0)
                         }
                         .pickerStyle(.automatic)
                     }
                 }
                 
-                Section("Update Interval") {
-                    Picker("Update Interval:", selection: $preferences.updateInterval) {
-                        Text("1 Minute").tag(60.0)
-                        Text("5 Minutes (Default)").tag(300.0)
-                        Text("10 Minutes").tag(600.0)
-                        Text("30 Minutes").tag(1800.0)
-                        Text("1 Hour").tag(3600.0)
+                Section(L("Update Interval")) {
+                    Picker(L("Update Interval:"), selection: $preferences.updateInterval) {
+                        Text(L("1 Minute")).tag(60.0)
+                        Text(L("5 Minutes (Default)")).tag(300.0)
+                        Text(L("10 Minutes")).tag(600.0)
+                        Text(L("30 Minutes")).tag(1800.0)
+                        Text(L("1 Hour")).tag(3600.0)
                     }
                     .pickerStyle(.menu)
                     .frame(alignment: .leading)
                 }
 
-                Section("Simulation") {
-                    Toggle("Simulation Mode", isOn: $preferences.simulateWeather)
+                Section(L("Simulation")) {
+                    Toggle(L("Simulation Mode"), isOn: $preferences.simulateWeather)
 
-                    Picker("Condition:", selection: $preferences.simulatedCondition) {
-                        Text("Sunny").tag("sunny")
-                        Text("Partly Cloudy").tag("partlycloudy")
-                        Text("Cloudy").tag("cloudy")
-                        Text("Overcast").tag("overcast")
-                        Text("Fog").tag("fog")
-                        Text("Drizzle").tag("drizzle")
-                        Text("Rain").tag("rain")
-                        Text("Heavy Rain").tag("heavyrain")
-                        Text("Sleet").tag("sleet")
-                        Text("Snow").tag("snow")
-                        Text("Heavy Snow").tag("heavysnow")
-                        Text("Thunderstorm").tag("thunderstorm")
+                    Picker(L("Condition:"), selection: $preferences.simulatedCondition) {
+                        Text(L("Sunny")).tag("sunny")
+                        Text(L("Partly Cloudy")).tag("partlycloudy")
+                        Text(L("Cloudy")).tag("cloudy")
+                        Text(L("Overcast")).tag("overcast")
+                        Text(L("Fog")).tag("fog")
+                        Text(L("Drizzle")).tag("drizzle")
+                        Text(L("Rain")).tag("rain")
+                        Text(L("Heavy Rain")).tag("heavyrain")
+                        Text(L("Sleet")).tag("sleet")
+                        Text(L("Snow")).tag("snow")
+                        Text(L("Heavy Snow")).tag("heavysnow")
+                        Text(L("Thunderstorm")).tag("thunderstorm")
                     }
                     .disabled(!preferences.simulateWeather)
                     .pickerStyle(.menu)
                     .frame(alignment: .leading)
 
                     if preferences.simulateWeather {
-                        Text("Using simulated weather data instead of live API")
+                        Text(L("Using simulated weather data instead of live API"))
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }
@@ -215,13 +215,13 @@ public struct ConfigurationView: View {
 
             // Footer
             HStack {
-                Text("Weather data by Deutscher Wetterdienst (DWD)")
+                Text(L("Weather data by Deutscher Wetterdienst (DWD)"))
                     .font(.caption)
                     .foregroundColor(.secondary)
 
                 Spacer()
 
-                Button("Done") {
+                Button(L("Done")) {
                     onClose?()
                 }
                 .keyboardShortcut(.defaultAction)
@@ -249,7 +249,7 @@ public final class ConfigurationSheetController: NSObject {
 
         hostingController = NSHostingController(rootView: view)
         window = NSWindow(contentViewController: hostingController!)
-        window?.title = "WeatherSaver Preferences"
+        window?.title = L("WeatherSaver Preferences")
         window?.styleMask = [.titled, .closable]
         window?.isReleasedWhenClosed = false
         window?.center()
