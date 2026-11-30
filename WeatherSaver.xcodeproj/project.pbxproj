@@ -30,6 +30,7 @@
 		WSKB /* WeatherCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WSKREF /* WeatherCardView.swift */; };
 		UPDA /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = UPDREF /* UpdateChecker.swift */; };
 		UPDB /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = UPDREF /* UpdateChecker.swift */; };
+		7309AEE7881DE02E8BE58B61 /* AboutKit in Frameworks */ = {isa = PBXBuildFile; productRef = D5FAA5D29D84222A46D90312 /* AboutKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -98,6 +99,7 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				43FB140A307CF82F00682CF6 /* CoreLocation.framework in Frameworks */,
+				7309AEE7881DE02E8BE58B61 /* AboutKit in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -224,6 +226,9 @@
 			productName = Preview;
 			productReference = F16 /* Preview.app */;
 			productType = "com.apple.product-type.application";
+			packageProductDependencies = (
+				D5FAA5D29D84222A46D90312 /* AboutKit */,
+			);
 		};
 /* End PBXNativeTarget section */
 
@@ -267,6 +272,9 @@
 			targets = (
 				T30 /* WeatherSaver */,
 				T34 /* Preview */,
+			);
+			packageReferences = (
+				AD3EFFB34CB00E677DDD0AEC /* XCRemoteSwiftPackageReference "AboutKit" */,
 			);
 		};
 /* End PBXProject section */
@@ -593,6 +601,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D5FAA5D29D84222A46D90312 /* AboutKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AD3EFFB34CB00E677DDD0AEC /* XCRemoteSwiftPackageReference "AboutKit" */;
+			productName = AboutKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AD3EFFB34CB00E677DDD0AEC /* XCRemoteSwiftPackageReference "AboutKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/dirkclemens/AboutKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
 	};
 	rootObject = P40 /* Project object */;
 }

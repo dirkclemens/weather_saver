@@ -1,3 +1,4 @@
+import AboutKit
 import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -14,7 +15,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         mainMenu.addItem(appMenuItem)
         
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "About WeatherSaver", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: "About WeatherSaver", action: #selector(showAbout(_:)), keyEquivalent: "")
         appMenu.addItem(NSMenuItem.separator())
         appMenu.addItem(withTitle: "Preferences...", action: #selector(showPreferences(_:)), keyEquivalent: ",")
         appMenu.addItem(NSMenuItem.separator())
@@ -29,6 +30,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         windowController?.showWindow(nil)
     }
     
+    @objc func showAbout(_ sender: NSObject?) {
+        AboutWindowController.shared.show(AboutConfiguration(
+            tagline: "Live weather from the Deutscher Wetterdienst over an animated sky – as a screen saver.",
+            links: [
+                .sourceCode(URL(string: "https://github.com/dirkclemens/weather_saver")!),
+                .website(URL(string: "https://www.adcore.de/public/WeatherSaver/landing.html")!),
+                .feedback(URL(string: "https://github.com/dirkclemens/weather_saver/issues")!)
+            ],
+            credits: [
+                AboutCredit(name: "Bright Sky", license: "Weather data: Deutscher Wetterdienst (DWD)",
+                            url: URL(string: "https://brightsky.dev"))
+            ],
+            license: "PolyForm Noncommercial 1.0.0",
+            publisher: "adcore.de",
+            appName: "WeatherSaver",
+            copyright: "© 2026 Dirk Clemens"
+        ))
+    }
+
     @objc func showPreferences(_ sender: NSObject?) {
         windowController?.showPreferences(sender)
     }
